@@ -1,5 +1,7 @@
 # Leximple
 
+<https://jtmcbride.github.io/leximple>
+
 A simple, mobile-first vocabulary app. Track the words you know, drill them with spaced-repetition
 flashcards, pick up new words from context, and optionally chat with an AI tutor that sticks to
 your vocabulary. Runs on iOS, Android, and the web from one Expo codebase. Data stays on the
