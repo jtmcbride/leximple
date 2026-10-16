@@ -51,13 +51,13 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "eslint .",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "build:web": "expo export -p web"
+    "build:web": "EXPO_WEB_BASE_URL=/leximple expo export -p web"
   },
   "private": true,
   "jest": {

@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/leximple-icon.png",
-      "bundleIdentifier": "com.lingo.app"
+      "bundleIdentifier": "com.josephmcbride.leximple"
     },
     "android": {
       "adaptiveIcon": {
@@ -40,11 +40,9 @@
             "image": "./assets/images/leximple-icon.png"
           }
         }
-      ],
-      "expo-notifications"
+      ]
     ],
     "experiments": {
-      "baseUrl": "/leximple",
       "typedRoutes": true,
       "reactCompiler": true
     }
