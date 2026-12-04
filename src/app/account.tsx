@@ -5,7 +5,7 @@ import { useTheme } from '@/constants/theme';
 import { useNow } from '@/hooks/useNow';
 import { confirm } from '@/lib/confirm';
 import { ago } from '@/lib/time';
-import { deleteCloudData, sendCode, signOut, syncConfigured, syncNow, verifyCode } from '@/store/cloud';
+import { deleteAccount, sendCode, signOut, syncConfigured, syncNow, verifyCode } from '@/store/cloud';
 import { useSync } from '@/store/useSync';
 
 export default function AccountScreen() {
@@ -78,9 +78,12 @@ export default function AccountScreen() {
           <T variant="small">Signing out keeps your data on this device.</T>
           <Button
             variant="ghost"
-            title="Delete my cloud data"
+            title="Delete account"
             onPress={() =>
-              confirm('Delete everything synced to your account? Data on this device is kept.', () => void run(deleteCloudData))
+              confirm(
+                'Delete your account and everything synced to it? This cannot be undone. Data on this device is kept.',
+                () => void run(deleteAccount),
+              )
             }
           />
         </Card>

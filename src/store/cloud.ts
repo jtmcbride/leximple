@@ -1,7 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
-import { deleteRemoteData, supabase, supabaseRemote } from '@/lib/supabase';
+import { deleteRemoteAccount, supabase, supabaseRemote } from '@/lib/supabase';
 import { markAllDirty, syncOnce, type Local } from '@/lib/sync';
 import { changedKeys } from '@/lib/syncItems';
 
@@ -132,11 +132,11 @@ export async function signOut() {
   if (error) throw new Error(error.message);
 }
 
-/** Deletes this account's synced data from the server and signs out. */
-export async function deleteCloudData() {
-  const { userId } = useSync.getState();
-  if (!supabase || !userId) return;
-  await deleteRemoteData(supabase, userId);
-  const { error } = await supabase.auth.signOut();
+/** Deletes the account and everything it synced from the server, then signs out. Local data stays on the device. */
+export async function deleteAccount() {
+  if (!supabase || !useSync.getState().userId) return;
+  await deleteRemoteAccount(supabase);
+  // The server session is gone with the account, so only clear it locally.
+  const { error } = await supabase.auth.signOut({ scope: 'local' });
   if (error) throw new Error(error.message);
 }

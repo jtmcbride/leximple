@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
+import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Sentence } from '@/components/Sentence';
 import { Button, Row, Screen, T } from '@/components/ui';
@@ -122,6 +122,15 @@ function Player({ uri, text, index, known, onWord, header, footer, controlsRef }
   // Frequent updates so the word highlight keeps pace with speech.
   const player = useAudioPlayer(uri, { updateInterval: 100 });
   const status = useAudioPlayerStatus(player);
+
+  // Native: keep playing with the screen locked or the ringer off, with lock-screen controls.
+  // Android stops background playback after ~3 minutes unless the lock-screen controls are active.
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    void setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' });
+    player.setActiveForLockScreen(true, { title: text.title }, { showSeekBackward: true, showSeekForward: true });
+    return () => player.clearLockScreenControls();
+  }, [player, text.title]);
   const time = status.currentTime;
   const current = text.segments.findIndex((s, i) => time >= s.start && (time < s.end || i === text.segments.length - 1));
   const starts = current >= 0 ? text.segments[current].wordStarts : undefined;

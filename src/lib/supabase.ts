@@ -38,8 +38,8 @@ export function supabaseRemote(client: SupabaseClient, userId: string): Remote {
   };
 }
 
-/** Deletes everything this account has synced. */
-export async function deleteRemoteData(client: SupabaseClient, userId: string) {
-  const { error } = await client.from(TABLE).delete().eq('user_id', userId);
+/** Deletes the signed-in account; the server cascades to everything it synced. */
+export async function deleteRemoteAccount(client: SupabaseClient) {
+  const { error } = await client.rpc('delete_account');
   if (error) throw new Error(error.message);
 }
