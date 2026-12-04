@@ -1,13 +1,15 @@
 // Builds a realistic persisted `lingo.state` for App Store screenshots: ~60 days of Spanish study
-// simulated through the app's own FSRS scheduler. Usage: tsx gen-demo.ts <out.json>
+// simulated through the app's own FSRS scheduler. Usage (from the repo root):
+// npx tsx --tsconfig tsconfig.json store-assets/tools/gen-demo.ts <out.json>
 import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-import { dayKey, record, type ActivityLog } from '/Users/joe/repos/leximple/src/lib/activity';
-import { newSrs, schedule } from '/Users/joe/repos/leximple/src/lib/srs';
-import type { Grade, KnownWord, ReviewEntry, SrsState } from '/Users/joe/repos/leximple/src/lib/types';
+import { dayKey, record, type ActivityLog } from '@/lib/activity';
+import { newSrs, schedule } from '@/lib/srs';
+import type { Grade, KnownWord, ReviewEntry, SrsState } from '@/lib/types';
 
 const out = process.argv[2];
-const dict = JSON.parse(readFileSync('/Users/joe/repos/leximple/src/data/generated/es.json', 'utf8')) as {
+const dict = JSON.parse(readFileSync(join(__dirname, '../../src/data/generated/es.json'), 'utf8')) as {
   entries: [string, string, string, string[]?][];
 };
 
