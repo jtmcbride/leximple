@@ -34,7 +34,7 @@ function Tile({ title, value, sub }: { title: string; value: string; sub?: strin
   return (
     <Card style={{ flex: 1, minWidth: 100, gap: space.xs }}>
       <T variant="small">{title}</T>
-      <T style={{ fontSize: 24, fontWeight: '600' }}>{value}</T>
+      <T style={{ fontSize: 24, lineHeight: 30, fontWeight: '600' }}>{value}</T>
       {sub && <T variant="small">{sub}</T>}
     </Card>
   );
@@ -88,11 +88,11 @@ export default function StatsScreen() {
     <Screen edges={['bottom']}>
       <View style={{ alignItems: 'center', gap: space.xs }}>
         <T variant="small">{languageName(lang, custom)} words in your deck</T>
-        <T style={{ fontSize: 52, fontWeight: '600', color: t.text }}>{words.length.toLocaleString()}</T>
+        <T style={{ fontSize: 52, lineHeight: 62, fontWeight: '600', color: t.text }}>{words.length.toLocaleString()}</T>
         <T variant="small">{addedWeek > 0 ? `+${addedWeek} this week` : 'None added this week'}</T>
       </View>
 
-      <Row style={{ flexWrap: 'wrap' }}>
+      <Row style={{ flexWrap: 'wrap', alignItems: 'stretch' }}>
         <Tile title="Streak" value={`${streak(days, now)} days`} sub={`Best: ${bestStreak(days)} days`} />
         <Tile title="Goal met" value={`${goalDays(days, now, goal)} / 30`} sub="Days in the last 30" />
         <Tile

@@ -52,7 +52,8 @@
             "image": "./assets/images/leximple-icon.png"
           }
         }
-      ]
+      ],
+      "./plugins/withSceneLifecycle"
     ],
     "experiments": {
       "typedRoutes": true,

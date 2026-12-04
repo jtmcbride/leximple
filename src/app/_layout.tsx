@@ -56,6 +56,9 @@ export default function RootLayout() {
         screenOptions={({ navigation }) => ({
           headerTintColor: t.primary,
           headerTitleStyle: { color: t.text },
+          // A chevron only: the default back title is the previous route's name, which for the
+          // tabs is the group name "(tabs)".
+          headerBackButtonDisplayMode: 'minimal',
           ...(navigation.canGoBack() ? null : { headerLeft: () => <HomeButton /> }),
         })}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
